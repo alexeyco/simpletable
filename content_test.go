@@ -62,3 +62,13 @@ func TestContentStripsANSIForWidth(t *testing.T) {
 		})
 	}
 }
+
+func TestContentWidthWithUTF8ContinuationByte(t *testing.T) {
+	table := simpletable.New()
+	table.Body.Cells = [][]*simpletable.Cell{{{Text: "ěx"}}}
+
+	want := "+----+\n| ěx |\n+----+"
+	if got := table.String(); got != want {
+		t.Fatalf("rendered table = %q, want %q", got, want)
+	}
+}
