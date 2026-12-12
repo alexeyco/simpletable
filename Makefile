@@ -72,15 +72,3 @@ specs-check: ## Fail if a spec file lacks a title or a requirement lacks a scena
 
 .PHONY: check
 check: test build lint fmt-check bench-compare-check specs-check ## Run every local gate: test, build, lint, format, benchmark lock, specs
-
-## Skills
-
-.PHONY: skills
-skills: ## Restore pinned agent skills from skills-lock.json into .agents/skills
-	# "experimental_install" is the upstream CLI name for restoring exactly
-	# what skills-lock.json pins; it is marked experimental by the skills CLI.
-	npx -y skills experimental_install
-
-.PHONY: skills-update
-skills-update: ## Refresh skills from upstream and update skills-lock.json
-	npx -y skills update -p -y

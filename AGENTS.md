@@ -16,10 +16,6 @@ Keep this file focused on agent-specific constraints and repository gotchas. Put
 - The coverage workflow runs `make cover` (`go test -coverprofile=coverage.out ./...`) and uploads its report to Coveralls on pushes to `master`.
 - For performance changes, measure a representative baseline with `make bench` and compare afterwards. Do not claim an optimization without benchmark evidence. `make bench-compare` runs the third-party comparison benchmarks in the `bench` package of `_example/03-benchmarks-with-others`.
 
-## Agent skills
-
-- Project skills are pinned in `skills-lock.json` and installed into `.agents/skills/`, which is gitignored. Run `make skills` to restore them after cloning; run `make skills-update` to refresh them from upstream.
-
 ## Git boundaries
 
 - Do not commit, push, merge, tag, or rewrite history unless the user explicitly requests that action.

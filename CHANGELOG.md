@@ -2,6 +2,12 @@
 
 ## 1.2.3
 
+### Changed
+
+- Replaced the OpenSpec artifacts with behavior specifications under `docs/specs/`: one file per capability (`cell-layout`, `table-styles`, `table-output`) and a shared glossary in `docs/glossary.md`. `make check` runs `make specs-check` instead of `make openspec-validate`.
+- Removed pinned agent skill management: `skills-lock.json`, the `make skills` and `make skills-update` targets, and the `.agents/` ignore rule.
+- Corrected the package documentation: `Cell.Span` spans columns, not rows.
+
 ### Fixed
 
 - Fixed a panic when rendering a table whose header contains a spanning cell; section dividers now take their span from the effective column count — the widest sum of cell spans across header, body, and footer rows — instead of the raw header cell count. This also fixes the same panic for footer-only tables without a header and for spanning headers combined with a footer (#11).
