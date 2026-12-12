@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+### Fixed
+
+- Fixed cell width measurement for text whose UTF-8 encoding contains byte `0x9b` as a continuation byte, such as `ě`; the ANSI escape stripper no longer treats that byte as an 8-bit CSI introducer mid-rune, so affected cells are sized and rendered at their full width (#29).
+
 ## 1.2.1
 
 ### Added
