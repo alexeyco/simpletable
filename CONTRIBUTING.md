@@ -7,10 +7,10 @@ change, list the validation you ran, and link every issue the change fixes with
 `Closes #<number>`, so that each issue closes when the pull request merges.
 Follow the pull request template.
 
-## Branch names
+## Branch naming
 
-Use `chore/<kebab-desc>` for task branches. Use a short, lowercase English
-description with words separated by hyphens, for example `chore/github-actions`.
+Use `type/<kebab-desc>` for branch names, with a type of `feat`, `fix`, `docs`,
+`refactor`, `test`, or `chore`, for example `chore/github-actions`.
 
 ## Commit messages
 

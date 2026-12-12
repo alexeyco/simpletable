@@ -2,7 +2,7 @@
 
 Keep this file focused on agent-specific constraints and repository gotchas. Put
 user-facing usage in `README.md`, contribution guidance in `CONTRIBUTING.md`,
-and observable product behavior in `docs/specs/`.
+and observable product behavior in `docs/spec/`.
 
 ## Working in this repository
 
@@ -11,14 +11,16 @@ and observable product behavior in `docs/specs/`.
 - Treat the Go source and tests as the authority for current behavior. Verify
   claims and public API details before changing documentation; do not copy
   potentially stale README statements as facts.
-- Behavior specifications in `docs/specs/` are contracts for externally visible
-  behavior, one file per capability; they name no internal functions or types.
-  `docs/glossary.md` is their controlled vocabulary: use its terms in specs,
-  code comments, and commit messages, and add an entry only when a spec uses the
-  term. Record a behavior change in the spec in the same change as the code, and
-  keep each requirement backed by a test. `make specs-check` fails when a spec
-  lacks a title, a requirement has no scenario or no `SHALL`, a scenario lacks
-  `WHEN` before `THEN`, or the text names a library or internal identifier.
+- Behavior specifications in `docs/spec/` are contracts for externally visible
+  behavior, one numbered file per capability with `README.md` as the index; they
+  name no internal functions or types. `docs/glossary.md` is their controlled
+  vocabulary: use its terms in specs, code comments, and commit messages, and
+  add an entry only when a spec uses the term. Record a behavior change in the
+  spec in the same change as the code, and keep each requirement backed by a
+  test. `make spec-check` fails when a file lacks a required section, a
+  requirement has no scenario or no `SHALL`, a scenario lacks `WHEN` before
+  `THEN`, the text names a function or internal identifier, or the index or
+  glossary is malformed.
 - Treat exported Go APIs and rendered table output as compatibility contracts.
   Make behavior changes intentional, cover them with focused tests, and update
   relevant documentation.
@@ -32,7 +34,7 @@ and observable product behavior in `docs/specs/`.
   so the Makefile is the single source for gate commands. Use `make help` to
   list targets. Run `make check` before reporting a code change as verified; run
   the narrowest relevant target (`make test`, `make lint`, `make fmt-check`,
-  `make specs-check`) while iterating.
+  `make spec-check`) while iterating.
 - The coverage workflow runs `make cover`
   (`go test -coverprofile=coverage.out ./...`) and uploads its report to
   Coveralls on pushes to `master`.
