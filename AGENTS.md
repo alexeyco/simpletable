@@ -2,7 +2,7 @@
 
 Keep this file focused on agent-specific constraints and repository gotchas. Put
 user-facing usage in `README.md`, contribution guidance in `CONTRIBUTING.md`,
-and observable product behavior in OpenSpec.
+and observable product behavior in `docs/specs/`.
 
 ## Working in this repository
 

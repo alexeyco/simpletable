@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Enforced Prettier formatting of every Markdown file through a `.prettierrc`,
+  the `make format` and `make format-check` targets, and a Markdown check in the
+  `Lint` CI job.
+- Tightened `make specs-check`: a requirement now needs `SHALL` or `MUST` and
+  every scenario needs `WHEN` before `THEN`; the check also rejects library and
+  internal identifiers, and the `cell-layout` spec no longer names any.
+- Made `make check` print `check: all gates passed` on success, so its status
+  stays visible when the output is trimmed.
+
 ## 1.2.3
 
 ### Changed

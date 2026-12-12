@@ -22,6 +22,6 @@ becomes the subject of the one commit that lands on `master`.
 ## Validation
 
 Run `make check` before opening a pull request and tick the checks in the
-template. The `Test` and `Lint` jobs run `make test`, `make build`, `make lint`,
-and `make fmt-check` on every pull request and must pass before it can merge.
-`make help` lists every target.
+template. The `Test` job runs `make test` and `make build`; the `Lint` job runs
+`make lint`, `make fmt-check`, and `make format-check`. Both must pass before a
+pull request can merge. `make help` lists every target.
