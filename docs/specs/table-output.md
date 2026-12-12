@@ -10,11 +10,10 @@ glyphs and on [Cell layout](cell-layout.md) for cell geometry.
 
 - A table has three sections: `Header` (`Cells []*Cell`), `Body`
   (`Cells [][]*Cell`, one slice per row), and `Footer` (`Cells []*Cell`).
-- The effective column count is the widest sum of cell spans across the
-  header, body, and footer rows, counting an unset or non-positive `Span` as
-  one.
-- Each column is rendered with one space of padding on each side of its
-  content, separated from the next column by the style's cell separator.
+- The effective column count is the widest sum of cell spans across the header,
+  body, and footer rows, counting an unset or non-positive `Span` as one.
+- Each column is rendered with one space of padding on each side of its content,
+  separated from the next column by the style's cell separator.
 - The package SHALL NOT guarantee that concurrent `String` calls on one shared
   table are safe; rendering distinct tables from distinct goroutines is safe.
 
@@ -33,8 +32,8 @@ header, body, and footer sections and `StyleDefault` as its style.
 
 ### Render sections in order
 
-The renderer SHALL place a non-empty header before the body rows and a
-non-empty footer after them.
+The renderer SHALL place a non-empty header before the body rows and a non-empty
+footer after them.
 
 #### Render header, body, and footer
 
@@ -78,8 +77,8 @@ border line after the last row, each only when its rendered line is non-empty.
 
 ### Return newline-separated text
 
-The table's `String` method SHALL return the rendered lines joined with a
-single newline character and with no trailing newline.
+The table's `String` method SHALL return the rendered lines joined with a single
+newline character and with no trailing newline.
 
 #### Convert rendered lines to a string
 
@@ -89,8 +88,8 @@ single newline character and with no trailing newline.
 
 ### Keep output stable across renders
 
-Repeated `String` calls on the same, unchanged table SHALL return
-byte-identical output.
+Repeated `String` calls on the same, unchanged table SHALL return byte-identical
+output.
 
 #### Render the same table twice
 
@@ -117,19 +116,19 @@ without adding a newline, and `Println` SHALL write it followed by one newline.
 
 ### Render distinct tables concurrently
 
-Rendering different tables from separate goroutines SHALL produce correct
-output for each table and SHALL NOT report a data race under the race detector.
+Rendering different tables from separate goroutines SHALL produce correct output
+for each table and SHALL NOT report a data race under the race detector.
 
 #### Render from separate goroutines
 
-- **WHEN** different tables are rendered from separate goroutines under the
-  race detector
+- **WHEN** different tables are rendered from separate goroutines under the race
+  detector
 - **THEN** each table renders correctly
 - **AND** no data race is reported
 
 ## Out of Scope
 
-- Ragged tables: rows whose cell spans disagree on the column count are
-  assumed to fit the available columns and have no defined rendering.
+- Ragged tables: rows whose cell spans disagree on the column count are assumed
+  to fit the available columns and have no defined rendering.
 - Performance and allocation budgets of the renderer: they are enforced by
   benchmarks and review, not by this contract.

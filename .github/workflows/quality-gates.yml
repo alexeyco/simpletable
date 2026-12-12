@@ -55,3 +55,9 @@ jobs:
 
       - name: Check formatting in all modules
         run: make fmt-check
+
+      - name: Install Prettier
+        run: npm install --global prettier@3.10.2
+
+      - name: Check Markdown formatting
+        run: make format-check
