@@ -4,11 +4,15 @@
 
 [![Quality gates](https://github.com/alexeyco/simpletable/actions/workflows/quality-gates.yml/badge.svg)](https://github.com/alexeyco/simpletable/actions/workflows/quality-gates.yml)&nbsp;[![Coverage Status](https://coveralls.io/repos/github/alexeyco/simpletable/badge.svg?branch=master)](https://coveralls.io/github/alexeyco/simpletable?branch=master)&nbsp;[![Go Reference](https://pkg.go.dev/badge/github.com/alexeyco/simpletable.svg)](https://pkg.go.dev/github.com/alexeyco/simpletable)&nbsp;[![License](https://img.shields.io/github/license/alexeyco/simpletable)](LICENSE)
 
-Build readable terminal tables in Go with seven built-in styles, multiline cells, alignment, and column spanning.
+Build readable terminal tables in Go with seven built-in styles, multiline
+cells, alignment, and column spanning.
 
 ## Comparison
 
-✅ documented · ⚠️ partial · ❌ not found in sources checked. The last status means the sources checked did not document the feature; it does not establish that the library lacks it. Each symbol links to the public source checked for that comparison.
+✅ documented · ⚠️ partial · ❌ not found in sources checked. The last status
+means the sources checked did not document the feature; it does not establish
+that the library lacks it. Each symbol links to the public source checked for
+that comparison.
 
 | Feature                | [simpletable](https://github.com/alexeyco/simpletable)                                  | [termtables](https://pkg.go.dev/github.com/apcera/termtables)               | [uitable](https://github.com/gosuri/uitable)                        | [tablewriter](https://github.com/olekukonko/tablewriter)          | [go-pretty](https://github.com/jedib0t/go-pretty)          |
 | ---------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -18,7 +22,8 @@ Build readable terminal tables in Go with seven built-in styles, multiline cells
 | Alignment controls     | [✅](https://github.com/alexeyco/simpletable/blob/master/cell.go)                       | [✅](https://pkg.go.dev/github.com/apcera/termtables#Table.SetAlign)        | [⚠️](https://pkg.go.dev/github.com/gosuri/uitable#Table.RightAlign) | [✅](https://github.com/olekukonko/tablewriter#examples)          | [✅](https://github.com/jedib0t/go-pretty/tree/main/table) |
 | Custom table styles    | [✅](https://github.com/alexeyco/simpletable/blob/master/style.go)                      | [✅](https://pkg.go.dev/github.com/apcera/termtables#TableStyle)            | [❌](https://pkg.go.dev/github.com/gosuri/uitable)                  | [✅](https://github.com/olekukonko/tablewriter#key-features)      | [✅](https://github.com/jedib0t/go-pretty/tree/main/table) |
 
-Sources checked on 2026-11-09. Add a library as a column or a feature as a row, and link each status to the public source checked.
+Sources checked on 2026-11-09. Add a library as a column or a feature as a row,
+and link each status to the public source checked.
 
 ## Quick start
 
@@ -90,14 +95,20 @@ func main() {
 
 Install with `go get github.com/alexeyco/simpletable`.
 
-See the [styles demo](https://github.com/alexeyco/simpletable/tree/master/_example/01-styles-demo), [multiline example](https://github.com/alexeyco/simpletable/tree/master/_example/04-multiline), and [column-span example](https://github.com/alexeyco/simpletable/tree/master/_example/02-ugly-span) for more.
+See the
+[styles demo](https://github.com/alexeyco/simpletable/tree/master/_example/01-styles-demo),
+[multiline example](https://github.com/alexeyco/simpletable/tree/master/_example/04-multiline),
+and
+[column-span example](https://github.com/alexeyco/simpletable/tree/master/_example/02-ugly-span)
+for more.
 
 ## Benchmarks
 
 <details>
 <summary>(MacBook)</summary>
 
-Run these benchmarks using the [benchmark instructions](https://github.com/alexeyco/simpletable/tree/master/_example/03-benchmarks-with-others#run-benchmarks).
+Run these benchmarks using the
+[benchmark instructions](https://github.com/alexeyco/simpletable/tree/master/_example/03-benchmarks-with-others#run-benchmarks).
 
 ```
 BenchmarkSimpletable-12    	   33529	     35658 ns/op	   31001 B/op	     551 allocs/op
