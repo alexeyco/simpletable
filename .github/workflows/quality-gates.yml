@@ -61,3 +61,6 @@ jobs:
 
       - name: Check Markdown formatting
         run: make format-check
+
+      - name: Check specification format
+        run: make spec-check

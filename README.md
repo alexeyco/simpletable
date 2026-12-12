@@ -120,6 +120,11 @@ ok  	github.com/alexeyco/simpletable/_example/03-benchmarks-with-others/bench	4.
 
 </details>
 
+## Documentation
+
+The behavior contract is in [docs/spec/](docs/spec/index.md), with the
+[glossary](docs/glossary.md) as its controlled vocabulary.
+
 ## License
 
 [MIT](LICENSE)

@@ -59,10 +59,11 @@ bench-compare-check: ## Fail unless module 03's bench package lists all three co
 
 ## Specs
 
-# scripts/specs-check.sh states every rule it enforces.
-.PHONY: specs-check
-specs-check: ## Fail if a spec file violates the spec format
-	@sh scripts/specs-check.sh docs/specs/*.md
+# scripts/spec-check.mjs states every rule it enforces; it needs only Node
+# built-ins.
+.PHONY: spec-check
+spec-check: ## Verify the specification format
+	node scripts/spec-check.mjs
 
 ## Markdown
 
@@ -79,5 +80,5 @@ format-check: ## Verify Markdown formatting without changing files
 ## Aggregates
 
 .PHONY: check
-check: test build lint fmt-check bench-compare-check specs-check format-check ## Run every local gate: test, build, lint, formatting, benchmark lock, specs
+check: test build lint fmt-check bench-compare-check spec-check format-check ## Run every local gate: test, build, lint, formatting, benchmark lock, specs
 	@echo "check: all gates passed"

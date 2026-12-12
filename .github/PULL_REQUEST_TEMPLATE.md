@@ -4,8 +4,6 @@ Describe the change and its motivation.
 
 ## Verification
 
-- [ ] `make fmt-check`
-- [ ] `make lint`
-- [ ] `make test`
+- [ ] `make check`
 
 Include relevant output and explain any checks that were not run.

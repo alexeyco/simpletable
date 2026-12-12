@@ -1,26 +1,30 @@
 # Changelog
 
-## Unreleased
+## [1.2.4] - 2026-12-13
 
 ### Changed
 
 - Enforced Prettier formatting of every Markdown file through a `.prettierrc`,
   the `make format` and `make format-check` targets, and a Markdown check in the
   `Lint` CI job.
-- Tightened `make specs-check`: a requirement now needs `SHALL` or `MUST` and
+- Tightened `make spec-check`: a requirement now needs `SHALL` or `MUST` and
   every scenario needs `WHEN` before `THEN`; the check also rejects library and
   internal identifiers, and the `cell-layout` spec no longer names any.
 - Made `make check` print `check: all gates passed` on success, so its status
   stays visible when the output is trimmed.
+- Renamed `docs/specs/` to `docs/spec/`, with unnumbered file names and an
+  `index.md` index.
+- Brought the repository artifacts to the `artifacts` skill format and dated the
+  release headings of this changelog.
 
-## 1.2.3
+## [1.2.3] - 2026-12-12
 
 ### Changed
 
 - Replaced the OpenSpec artifacts with behavior specifications under
   `docs/specs/`: one file per capability (`cell-layout`, `table-styles`,
   `table-output`) and a shared glossary in `docs/glossary.md`. `make check` runs
-  `make specs-check` instead of `make openspec-validate`.
+  `make spec-check` instead of `make openspec-validate`.
 - Removed pinned agent skill management: `skills-lock.json`, the `make skills`
   and `make skills-update` targets, and the `.agents/` ignore rule.
 - Corrected the package documentation: `Cell.Span` spans columns, not rows.
@@ -33,7 +37,7 @@
   raw header cell count. This also fixes the same panic for footer-only tables
   without a header and for spanning headers combined with a footer (#11).
 
-## 1.2.2
+## [1.2.2] - 2026-12-12
 
 ### Fixed
 
@@ -42,7 +46,7 @@
   treats that byte as an 8-bit CSI introducer mid-rune, so affected cells are
   sized and rendered at their full width (#29).
 
-## 1.2.1
+## [1.2.1] - 2026-11-17
 
 ### Added
 
@@ -61,7 +65,7 @@
 - Refreshed the README benchmark figures from the comparison harness after the
   allocation reductions.
 
-## 1.2.0
+## [1.2.0] - 2026-11-14
 
 ### Added
 
@@ -92,7 +96,7 @@
   column growth and spanning-cell width syncing now run as separate passes, so
   rendered geometry no longer depends on the order of spanning cells (#23).
 
-## 1.1.0
+## [1.1.0] - 2026-11-09
 
 ### Added
 
@@ -110,7 +114,7 @@
   example benchmark data to typed records, and replaced regular-expression ANSI
   CSI stripping with a byte-wise scanner.
 
-## 1.0.0
+## [1.0.0] - 2021-04-02
 
 ### Added
 
