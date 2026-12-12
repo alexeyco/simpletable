@@ -59,14 +59,10 @@ bench-compare-check: ## Fail unless module 03's bench package lists all three co
 
 ## Specs
 
-# Each spec needs a level-one title, and every requirement (###) needs at
-# least one scenario, recognized by its THEN line.
+# scripts/specs-check.sh states every rule it enforces.
 .PHONY: specs-check
-specs-check: ## Fail if a spec file lacks a title or a requirement lacks a scenario
-	@status=0; for f in docs/specs/*.md; do \
-		grep -q '^# ' "$$f" || { echo "specs-check: $$f has no level-one title" >&2; status=1; }; \
-		awk '/^### / { if (req && !then) { printf "specs-check: %s: requirement \"%s\" has no THEN scenario\n", FILENAME, req > "/dev/stderr"; fail = 1 } req = $$0; then = 0 } /^- \*\*THEN\*\*/ { then = 1 } END { if (req && !then) { printf "specs-check: %s: requirement \"%s\" has no THEN scenario\n", FILENAME, req > "/dev/stderr"; fail = 1 } exit fail }' "$$f" || status=1; \
-	done; exit $$status
+specs-check: ## Fail if a spec file violates the spec format
+	@sh scripts/specs-check.sh docs/specs/*.md
 
 ## Markdown
 

@@ -16,8 +16,9 @@ and observable product behavior in OpenSpec.
   `docs/glossary.md` is their controlled vocabulary: use its terms in specs,
   code comments, and commit messages, and add an entry only when a spec uses the
   term. Record a behavior change in the spec in the same change as the code, and
-  keep each requirement backed by a test. `make specs-check` fails when a
-  requirement has no scenario.
+  keep each requirement backed by a test. `make specs-check` fails when a spec
+  lacks a title, a requirement has no scenario or no `SHALL`, a scenario lacks
+  `WHEN` before `THEN`, or the text names a library or internal identifier.
 - Treat exported Go APIs and rendered table output as compatibility contracts.
   Make behavior changes intentional, cover them with focused tests, and update
   relevant documentation.

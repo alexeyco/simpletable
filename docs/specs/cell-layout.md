@@ -15,13 +15,17 @@ that span several of them.
   occupies one column.
 - The gap between two adjacent columns' content is exactly three characters: one
   space, the style's cell separator, one space.
+- Runes of ambiguous East Asian width count as two columns when the locale names
+  an East Asian language and a multibyte charset, and as one column otherwise;
+  ambiguous-width Latin letters such as `é` always count as one.
 
 ## Requirements
 
 ### Split cell text into trimmed lines
 
-The system SHALL split cell text at each newline character and SHALL trim each
-resulting line with `strings.TrimSpace` before measuring its width.
+The system SHALL split cell text at each newline character, and each resulting
+line SHALL have its leading and trailing Unicode whitespace removed before its
+width is measured.
 
 #### Prepare multiline cell content
 
@@ -37,12 +41,14 @@ resulting line with `strings.TrimSpace` before measuring its width.
 
 ### Measure visible line width
 
-The system SHALL measure a line's width with `runewidth.StringWidth` after
-removing ANSI CSI escape sequences. A CSI sequence is `ESC [` or the one-rune
-`0x9b` introducer followed by parameter, intermediate, and final bytes, and
-SHALL NOT contribute to the width. The `0x9b` byte SHALL be treated as an
-introducer only when it is a standalone byte, not when it is a UTF-8
-continuation byte of another rune.
+The system SHALL measure a line's width as its terminal display width after
+removing ANSI CSI escape sequences. Each grapheme counts once: at two columns
+when it is wide or fullwidth, at zero when it is a combining mark, a zero-width
+character, or a control or other non-printing character, and at one column
+otherwise. A CSI sequence is `ESC [` or the one-rune `0x9b` introducer followed
+by parameter, intermediate, and final bytes, and SHALL NOT contribute to the
+width. The `0x9b` byte SHALL be treated as an introducer only when it is a
+standalone byte, not when it is a UTF-8 continuation byte of another rune.
 
 #### Measure colored text
 
@@ -98,11 +104,9 @@ the header, body, and footer.
 
 ### Fit spanning cells to covered columns
 
-The system SHALL resize spanning cells in two passes: first widen the covered
-columns until every spanning cell's content fits its total covered width
-including inter-column gaps, then set each spanning cell's width to the final
-total width of its covered columns and gaps. The rendered table SHALL NOT depend
-on the order in which spanning cells appear.
+Every spanning cell's content SHALL fit within the total width of its covered
+columns and the gaps between them, and the rendered table SHALL NOT depend on
+the order in which spanning cells appear.
 
 #### Resize a spanning cell
 
@@ -112,9 +116,9 @@ on the order in which spanning cells appear.
 
 #### Later spanning cell widens shared columns
 
-- **WHEN** a spanning cell's covered columns are widened while processing a
-  different spanning cell that appears later in the table
-- **THEN** the first spanning cell's width equals the final total width of its
+- **WHEN** a spanning cell that appears later in the table needs wider columns
+  than an earlier spanning cell already covers
+- **THEN** the earlier spanning cell's width equals the final total width of its
   covered columns and gaps
 - **AND** every rendered row line has the same length
 
