@@ -1,19 +1,25 @@
 # Benchmarks
+
 Benchmarks with others
 
 ## Installation
+
 Both comparison libraries (`github.com/apcera/termtables` and `github.com/gosuri/uitable`) are pinned as module requirements in this module's `go.mod`. They are fetched automatically from those requirements; to fetch them explicitly, run `go mod download` from this module's directory:
+
 ```
 $ cd _example/03-benchmarks-with-others
 $ go mod download
 ```
 
 ## Show
+
 ```
 $ cd $GOPATH/src/github.com/alexeyco/simpletable/_example/03-benchmarks-with-others
 $ go run main.go
 ```
+
 Result:
+
 ```
 github.com/alexeyco/simpletable:
 +----+------------------+--------------+-----------------------------+------+
@@ -65,14 +71,20 @@ github.com/gosuri/uitable:
 ```
 
 ## Run benchmarks
+
 From the repository root:
+
 ```
 $ make bench-compare
 ```
+
 Or run them manually in the `bench` package of this module, from the repository root:
+
 ```
 $ cd _example/03-benchmarks-with-others/bench
 $ go test -bench=. -benchmem
 ```
+
 ## Results
+
 See the [current benchmark results in the root README](../../README.md#benchmarks).
