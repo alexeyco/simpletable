@@ -185,6 +185,12 @@ func (t *Table) initContent(s ...*Cell) {
 
 // prepareRows fills t.rows from the table header, body, and footer.
 func (t *Table) prepareRows() {
+	// Section dividers span the effective column count, not the raw header
+	// cell count: spanning header cells cover more than one column each,
+	// and without a header the raw count is zero. A short divider row
+	// leaves nil cells in the column matrix and panics the render.
+	cols := t.columnCount()
+
 	hlen := len(t.Header.Cells)
 	if hlen > 0 {
 		t.rows = append(t.rows, &tblRow{
@@ -193,7 +199,7 @@ func (t *Table) prepareRows() {
 		})
 
 		d := &dividerCell{
-			span: hlen,
+			span: cols,
 		}
 
 		if t.style.Divider.Center != "" {
@@ -218,7 +224,7 @@ func (t *Table) prepareRows() {
 	flen := len(t.Footer.Cells)
 	if flen > 0 {
 		d := &dividerCell{
-			span: hlen,
+			span: cols,
 		}
 
 		if t.style.Divider.Center != "" {
@@ -237,6 +243,30 @@ func (t *Table) prepareRows() {
 			Table: t,
 		})
 	}
+}
+
+// columnCount returns the effective number of table columns: the widest
+// sum of cell spans across the header, body, and footer rows. An unset or
+// non-positive Span counts as one column.
+func (t *Table) columnCount() int {
+	cols := 0
+
+	count := func(cells []*Cell) {
+		n := 0
+		for _, c := range cells {
+			n += max(c.Span, 1)
+		}
+
+		cols = max(cols, n)
+	}
+
+	count(t.Header.Cells)
+	for _, r := range t.Body.Cells {
+		count(r)
+	}
+	count(t.Footer.Cells)
+
+	return cols
 }
 
 // prepareColumns fills t.columns from t.rows.

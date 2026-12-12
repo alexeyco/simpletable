@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3
+
+### Fixed
+
+- Fixed a panic when rendering a table whose header contains a spanning cell; section dividers now take their span from the effective column count — the widest sum of cell spans across header, body, and footer rows — instead of the raw header cell count. This also fixes the same panic for footer-only tables without a header and for spanning headers combined with a footer (#11).
+
 ## 1.2.2
 
 ### Fixed
