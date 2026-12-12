@@ -3,6 +3,7 @@ package simpletable
 import (
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/mattn/go-runewidth"
 )
@@ -180,8 +181,9 @@ func stripAnsiEscape(s string) string {
 		case s[i] == '\x9b':
 			i++
 		default:
-			_ = result.WriteByte(s[i])
-			i++
+			_, size := utf8.DecodeRuneInString(s[i:])
+			_, _ = result.WriteString(s[i : i+size])
+			i += size
 			continue
 		}
 
