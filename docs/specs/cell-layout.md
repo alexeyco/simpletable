@@ -9,11 +9,12 @@ that span several of them.
 ## Global Constraints
 
 - Exported cell fields: `Align` (`int`), `Span` (`int`), `Text` (`string`).
-- Alignment values: `AlignLeft` = 0 (default), `AlignCenter` = 1, `AlignRight` = 2.
+- Alignment values: `AlignLeft` = 0 (default), `AlignCenter` = 1, `AlignRight`
+  = 2.
 - A cell is spanned when `Span` is greater than one; any other `Span` value
   occupies one column.
-- The gap between two adjacent columns' content is exactly three characters:
-  one space, the style's cell separator, one space.
+- The gap between two adjacent columns' content is exactly three characters: one
+  space, the style's cell separator, one space.
 
 ## Requirements
 
@@ -24,7 +25,8 @@ resulting line with `strings.TrimSpace` before measuring its width.
 
 #### Prepare multiline cell content
 
-- **WHEN** cell text contains newline-separated lines with surrounding whitespace
+- **WHEN** cell text contains newline-separated lines with surrounding
+  whitespace
 - **THEN** the lines are stored separately
 - **AND** each line has its surrounding whitespace removed
 
@@ -36,10 +38,10 @@ resulting line with `strings.TrimSpace` before measuring its width.
 ### Measure visible line width
 
 The system SHALL measure a line's width with `runewidth.StringWidth` after
-removing ANSI CSI escape sequences. A CSI sequence is `ESC [` or the
-one-rune `0x9b` introducer followed by parameter, intermediate, and final
-bytes, and SHALL NOT contribute to the width. The `0x9b` byte SHALL be treated
-as an introducer only when it is a standalone byte, not when it is a UTF-8
+removing ANSI CSI escape sequences. A CSI sequence is `ESC [` or the one-rune
+`0x9b` introducer followed by parameter, intermediate, and final bytes, and
+SHALL NOT contribute to the width. The `0x9b` byte SHALL be treated as an
+introducer only when it is a standalone byte, not when it is a UTF-8
 continuation byte of another rune.
 
 #### Measure colored text
@@ -50,7 +52,8 @@ continuation byte of another rune.
 #### Measure wide and combining runes
 
 - **WHEN** a line contains East Asian wide or combining characters
-- **THEN** each is measured as its terminal display width, not its rune or byte count
+- **THEN** each is measured as its terminal display width, not its rune or byte
+  count
 
 #### A continuation byte is not an introducer
 
@@ -83,8 +86,8 @@ height SHALL append empty lines and SHALL NOT shrink or reorder existing lines.
 
 ### Size columns from non-spanned cells
 
-Each column's width SHALL equal the widest non-spanned cell placed in it,
-across the header, body, and footer.
+Each column's width SHALL equal the widest non-spanned cell placed in it, across
+the header, body, and footer.
 
 #### A wide cell widens its column
 
@@ -98,8 +101,8 @@ across the header, body, and footer.
 The system SHALL resize spanning cells in two passes: first widen the covered
 columns until every spanning cell's content fits its total covered width
 including inter-column gaps, then set each spanning cell's width to the final
-total width of its covered columns and gaps. The rendered table SHALL NOT
-depend on the order in which spanning cells appear.
+total width of its covered columns and gaps. The rendered table SHALL NOT depend
+on the order in which spanning cells appear.
 
 #### Resize a spanning cell
 
@@ -119,4 +122,5 @@ depend on the order in which spanning cells appear.
 
 - Globally minimal column widths when several spans compete for the same
   columns: each span only guarantees that its own content fits.
-- Tables whose rows disagree on the column count; see [Table output](table-output.md).
+- Tables whose rows disagree on the column count; see
+  [Table output](table-output.md).

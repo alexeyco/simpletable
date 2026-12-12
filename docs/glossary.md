@@ -1,7 +1,7 @@
 # Glossary
 
-Controlled vocabulary for the specs in `specs/`. When a change uses a
-synonym, the glossary wins.
+Controlled vocabulary for the specs in `specs/`. When a change uses a synonym,
+the glossary wins.
 
 | Term                   | Definition                                                                                                                                | Avoid                      |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
@@ -16,6 +16,6 @@ synonym, the glossary wins.
 | Span                   | The number of columns a cell covers, counted from its own column to the right. A span of one is a plain cell.                             | colspan, rowspan, merge    |
 | Row                    | One horizontal line of cells across the table. The header and footer are one row each; the body holds one row per `Body.Cells` element.   | line, record               |
 
-"Padding" is deliberately not a term: the one-space margins inside a column
-and the alignment fill inside a cell are both padding in plain English, so the
-specs say which one they mean every time.
+"Padding" is deliberately not a term: the one-space margins inside a column and
+the alignment fill inside a cell are both padding in plain English, so the specs
+say which one they mean every time.

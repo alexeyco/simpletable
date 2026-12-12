@@ -68,7 +68,20 @@ specs-check: ## Fail if a spec file lacks a title or a requirement lacks a scena
 		awk '/^### / { if (req && !then) { printf "specs-check: %s: requirement \"%s\" has no THEN scenario\n", FILENAME, req > "/dev/stderr"; fail = 1 } req = $$0; then = 0 } /^- \*\*THEN\*\*/ { then = 1 } END { if (req && !then) { printf "specs-check: %s: requirement \"%s\" has no THEN scenario\n", FILENAME, req > "/dev/stderr"; fail = 1 } exit fail }' "$$f" || status=1; \
 	done; exit $$status
 
+## Markdown
+
+# Requires the prettier CLI (3.x) on PATH; printWidth and proseWrap come
+# from .prettierrc.
+.PHONY: format
+format: ## Rewrite every Markdown file with Prettier
+	prettier --write "**/*.md"
+
+.PHONY: format-check
+format-check: ## Verify Markdown formatting without changing files
+	prettier --check "**/*.md"
+
 ## Aggregates
 
 .PHONY: check
-check: test build lint fmt-check bench-compare-check specs-check ## Run every local gate: test, build, lint, format, benchmark lock, specs
+check: test build lint fmt-check bench-compare-check specs-check format-check ## Run every local gate: test, build, lint, formatting, benchmark lock, specs
+	@echo "check: all gates passed"

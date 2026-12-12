@@ -60,8 +60,8 @@ center glyph SHALL remove section dividers.
 
 - **WHEN** a table uses a style whose top and bottom border glyphs are empty,
   such as `StyleCompactClassic`
-- **THEN** the rendered output starts with the header row and ends with the
-  last row, with no border lines
+- **THEN** the rendered output starts with the header row and ends with the last
+  row, with no border lines
 
 #### Style with no dividers
 
