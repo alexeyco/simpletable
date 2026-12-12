@@ -6,19 +6,15 @@ Keep this file focused on agent-specific constraints and repository gotchas. Put
 
 - Inspect the working tree before editing. Preserve existing user changes and keep each task's diff limited to its scope.
 - Treat the Go source and tests as the authority for current behavior. Verify claims and public API details before changing documentation; do not copy potentially stale README statements as facts.
-- Baseline specs in `openspec/specs/` describe behavior that exists today. Put proposed behavior in `openspec/changes/` and validate OpenSpec artifacts with `openspec validate`.
+- Behavior specifications in `docs/specs/` are contracts for externally visible behavior, one file per capability; they name no internal functions or types. `docs/glossary.md` is their controlled vocabulary: use its terms in specs, code comments, and commit messages, and add an entry only when a spec uses the term. Record a behavior change in the spec in the same change as the code, and keep each requirement backed by a test. `make specs-check` fails when a requirement has no scenario.
 - Treat exported Go APIs and rendered table output as compatibility contracts. Make behavior changes intentional, cover them with focused tests, and update relevant documentation.
 - Avoid adding dependencies when the standard library or existing packages suffice. For a new or updated dependency, check Go-version compatibility and explain the maintenance or functionality it provides.
 
 ## Go checks
 
-- Run checks through the `Makefile`; the CI workflows call these same targets, so the Makefile is the single source for gate commands. Use `make help` to list targets. Run `make check` before reporting a code change as verified; run the narrowest relevant target (`make test`, `make lint`, `make fmt-check`, `make openspec-validate`) while iterating.
+- Run checks through the `Makefile`; the CI workflows call these same targets, so the Makefile is the single source for gate commands. Use `make help` to list targets. Run `make check` before reporting a code change as verified; run the narrowest relevant target (`make test`, `make lint`, `make fmt-check`, `make specs-check`) while iterating.
 - The coverage workflow runs `make cover` (`go test -coverprofile=coverage.out ./...`) and uploads its report to Coveralls on pushes to `master`.
 - For performance changes, measure a representative baseline with `make bench` and compare afterwards. Do not claim an optimization without benchmark evidence. `make bench-compare` runs the third-party comparison benchmarks in the `bench` package of `_example/03-benchmarks-with-others`.
-
-## Agent skills
-
-- Project skills are pinned in `skills-lock.json` and installed into `.agents/skills/`, which is gitignored. Run `make skills` to restore them after cloning; run `make skills-update` to refresh them from upstream.
 
 ## Git boundaries
 

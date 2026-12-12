@@ -37,6 +37,8 @@ var goldenCases = []goldenCase{
 	{name: "ansi", table: ansiGoldenTable},
 	{name: "cjk", table: cjkGoldenTable},
 	{name: "spanned", table: spannedGoldenTable},
+	{name: "spanned-header", table: spannedHeaderGoldenTable},
+	{name: "footer-only", table: footerOnlyGoldenTable},
 }
 
 func TestGolden(t *testing.T) {
@@ -278,6 +280,65 @@ func spannedGoldenTable() *simpletable.Table {
 		Cells: []*simpletable.Cell{
 			{Align: simpletable.AlignRight, Span: 4, Text: "subtotal"},
 			{Align: simpletable.AlignRight, Text: "5"},
+		},
+	}
+
+	return t
+}
+
+// spannedHeaderGoldenTable freezes section dividers with spanning header
+// cells: the header's first cell covers three columns, so both section
+// dividers must span the full five-column layout, and the wide header text
+// forces the covered columns to grow.
+func spannedHeaderGoldenTable() *simpletable.Table {
+	t := simpletable.New()
+	t.SetStyle(simpletable.StyleUnicode)
+
+	t.Header = &simpletable.Header{
+		Cells: []*simpletable.Cell{
+			{Align: simpletable.AlignCenter, Span: 3, Text: "WIDE HEADER TEXT"},
+			{Align: simpletable.AlignCenter, Text: "FOUR"},
+			{Align: simpletable.AlignCenter, Text: "FIVE"},
+		},
+	}
+
+	t.Body.Cells = [][]*simpletable.Cell{
+		{
+			{Text: "one"}, {Text: "two"}, {Text: "three"}, {Text: "four"}, {Text: "five"},
+		},
+		{
+			{Text: "1"}, {Text: "2"}, {Text: "3"}, {Text: "4"}, {Text: "5"},
+		},
+	}
+
+	t.Footer = &simpletable.Footer{
+		Cells: []*simpletable.Cell{
+			{Align: simpletable.AlignRight, Span: 5, Text: "footer spans all columns"},
+		},
+	}
+
+	return t
+}
+
+// footerOnlyGoldenTable freezes divider sizing without a header: the raw
+// header cell count is zero, so the footer divider must take its span from
+// the effective column count of the body rows.
+func footerOnlyGoldenTable() *simpletable.Table {
+	t := simpletable.New()
+	t.SetStyle(simpletable.StyleUnicode)
+
+	t.Body.Cells = [][]*simpletable.Cell{
+		{
+			{Text: "one"}, {Text: "two"}, {Text: "three"},
+		},
+		{
+			{Text: "1"}, {Text: "2"}, {Text: "3"},
+		},
+	}
+
+	t.Footer = &simpletable.Footer{
+		Cells: []*simpletable.Cell{
+			{Align: simpletable.AlignRight, Span: 3, Text: "totals"},
 		},
 	}
 

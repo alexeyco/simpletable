@@ -44,13 +44,13 @@ There are the following key features:
 
 * Styling. With 6 predefined styles: MySql-like (default), compact, compact lite, markdown, rounded and unicode. And you can change it.
 
-* Header and footer. Separeted from table body.
+* Header and footer. Separated from table body.
 
 * Multiline cells support. See https://github.com/alexeyco/simpletable/blob/master/_example/04-multiline/main.go for example.
 
-* cellInterface content alignment. Left, right or center.
+* Cell content alignment. Left, right or center.
 
-* Row spanning. By analogy with the way it is done in HTML. See Cell.Span attribute description.
+* Column spanning. By analogy with the way it is done in HTML. See Cell.Span attribute description.
 
 * Fast! Really fast, see https://github.com/alexeyco/simpletable/blob/master/_example/03-benchmarks-with-others
 
