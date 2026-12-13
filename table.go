@@ -158,7 +158,9 @@ func (t *Table) textSlice2CellSlice(c []*Cell) []cellInterface {
 
 // initCellContent loads content for all cells in the table header, body, and footer.
 func (t *Table) initCellContent() {
-	t.initContent(t.Header.Cells...)
+	for _, row := range t.headerRows() {
+		t.initContent(row...)
+	}
 
 	for _, c := range t.Body.Cells {
 		t.initContent(c...)
@@ -191,12 +193,14 @@ func (t *Table) prepareRows() {
 	// leaves nil cells in the column matrix and panics the render.
 	cols := t.columnCount()
 
-	hlen := len(t.Header.Cells)
-	if hlen > 0 {
-		t.rows = append(t.rows, &tblRow{
-			Cells: t.textSlice2CellSlice(t.Header.Cells),
-			Table: t,
-		})
+	headerRows := t.headerRows()
+	if len(headerRows) > 0 {
+		for _, row := range headerRows {
+			t.rows = append(t.rows, &tblRow{
+				Cells: t.textSlice2CellSlice(row),
+				Table: t,
+			})
+		}
 
 		d := &dividerCell{
 			span: cols,
@@ -245,6 +249,20 @@ func (t *Table) prepareRows() {
 	}
 }
 
+// headerRows returns the configured header rows, falling back to the legacy
+// single-row Cells field when Rows is empty.
+func (t *Table) headerRows() [][]*Cell {
+	if len(t.Header.Rows) > 0 {
+		return t.Header.Rows
+	}
+
+	if len(t.Header.Cells) > 0 {
+		return [][]*Cell{t.Header.Cells}
+	}
+
+	return nil
+}
+
 // columnCount returns the effective number of table columns: the widest
 // sum of cell spans across the header, body, and footer rows. An unset or
 // non-positive Span counts as one column.
@@ -260,7 +278,9 @@ func (t *Table) columnCount() int {
 		cols = max(cols, n)
 	}
 
-	count(t.Header.Cells)
+	for _, row := range t.headerRows() {
+		count(row)
+	}
 	for _, r := range t.Body.Cells {
 		count(r)
 	}
@@ -426,6 +446,7 @@ func New() *Table {
 		style: StyleDefault,
 		Header: &Header{
 			Cells: []*Cell{},
+			Rows:  [][]*Cell{},
 		},
 		Body: &Body{
 			Cells: [][]*Cell{},

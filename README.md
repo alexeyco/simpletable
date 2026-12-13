@@ -95,6 +95,22 @@ func main() {
 
 Install with `go get github.com/alexeyco/simpletable`.
 
+## Multiple header rows
+
+Set `Header.Rows` to render grouped column labels above a second header row.
+When `Rows` is non-empty, it takes precedence over the legacy `Header.Cells`
+field.
+
+```go
+table := simpletable.New()
+table.Header = &simpletable.Header{
+	Rows: [][]*simpletable.Cell{
+		{{Span: 2, Text: "PLAYER"}, {Span: 2, Text: "SCORE"}},
+		{{Text: "NAME"}, {Text: "TEAM"}, {Text: "WINS"}, {Text: "LOSSES"}},
+	},
+}
+```
+
 See the
 [styles demo](https://github.com/alexeyco/simpletable/tree/master/_example/01-styles-demo),
 [multiline example](https://github.com/alexeyco/simpletable/tree/master/_example/04-multiline),

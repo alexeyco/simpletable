@@ -3,6 +3,7 @@ package simpletable
 // Header is a table header.
 type Header struct {
 	Cells []*Cell
+	Rows  [][]*Cell
 }
 
 // Body is a table body.

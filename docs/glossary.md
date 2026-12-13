@@ -22,9 +22,9 @@ synonym, the glossary wins.
   space, the style's cell separator, one space. Say gap, not padding or margin.
 - **Line** — one row of a cell's text between two newlines, after trimming. Say
   line, not row.
-- **Row** — one horizontal line of cells across the table; the header and footer
-  are one row each, the body one row per `Body.Cells` element. Say row, not line
-  or record.
+- **Row** — one horizontal line of cells across the table; the header may have
+  several rows, the body has one row per `Body.Cells` element, and the footer
+  has one row. Say row, not line or record.
 - **Span** — the number of columns a cell covers, counted from its own column to
   the right; a span of one is a plain cell. Say span, not colspan, rowspan, or
   merge.
