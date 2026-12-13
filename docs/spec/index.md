@@ -9,8 +9,8 @@ the [glossary](../glossary.md).
 - [Cell layout](cell-layout.md) — measures visible line widths, pads lines for
   alignment, matches heights across a row, and sizes columns including cells
   that span several of them.
-- [Table output](table-output.md) — renders a table's header, body rows, and
-  footer into terminal text and writes that text to standard output.
+- [Table output](table-output.md) — renders a table's header rows, body rows,
+  and footer into terminal text and writes that text to standard output.
 - [Table styles](table-styles.md) — the built-in table styles and
   caller-supplied styles.
 

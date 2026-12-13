@@ -8,10 +8,12 @@ glyphs and on [Cell layout](cell-layout.md) for cell geometry.
 
 ## Global Constraints
 
-- A table has three sections: `Header` (`Cells []*Cell`), `Body`
-  (`Cells [][]*Cell`, one slice per row), and `Footer` (`Cells []*Cell`).
+- A table has three sections: `Header` (`Rows [][]*Cell`, or the legacy
+  `Cells []*Cell` when `Rows` is empty), `Body` (`Cells [][]*Cell`, one slice
+  per row), and `Footer` (`Cells []*Cell`).
 - The effective column count is the widest sum of cell spans across the header,
-  body, and footer rows, counting an unset or non-positive `Span` as one.
+  body, and footer rows, counting an unset or non-positive `Span` as one. Every
+  configured header row contributes to this count.
 - Each column is rendered with one space of padding on each side of its content,
   separated from the next column by the style's cell separator.
 - The package SHALL NOT guarantee that concurrent `String` calls on one shared
@@ -30,27 +32,46 @@ header, body, and footer sections and `StyleDefault` as its style.
 - **THEN** the header, body, and footer cell slices are empty
 - **AND** the table uses `StyleDefault`
 
+### Choose the configured header rows
+
+When `Header.Rows` is non-empty, the renderer SHALL use those rows in order and
+ignore `Header.Cells`; otherwise, non-empty `Header.Cells` SHALL be rendered as
+one header row.
+
+#### Prefer multiple header rows
+
+- **WHEN** a header has one or more rows in `Rows` and also has cells in `Cells`
+- **THEN** the rows in `Rows` are rendered in order
+- **AND** the cells in `Cells` are not rendered
+
+#### Use the legacy single header row
+
+- **WHEN** `Rows` is empty and `Cells` is non-empty
+- **THEN** `Cells` is rendered as one header row
+
 ### Render sections in order
 
-The renderer SHALL place a non-empty header before the body rows and a non-empty
-footer after them.
+The renderer SHALL place all non-empty header rows before the body rows and a
+non-empty footer after them.
 
-#### Render header, body, and footer
+#### Render header rows, body, and footer
 
 - **WHEN** a table has a non-empty header, body rows, and a non-empty footer
-- **THEN** the header is rendered first, the body rows next, and the footer last
+- **THEN** all header rows are rendered first in order, the body rows next, and
+  the footer last
 
 ### Render section dividers
 
-The renderer SHALL place one divider line after a non-empty header and one
-before a non-empty footer, each only when the active style's divider center
-glyph is non-empty. Each divider SHALL span the effective column count.
+The renderer SHALL place one divider line after the last non-empty header row
+and one before a non-empty footer, each only when the active style's divider
+center glyph is non-empty. Each divider SHALL span the effective column count.
 
 #### Render configured dividers
 
-- **WHEN** a table has a non-empty header or footer and the active style has a
+- **WHEN** a table has header rows or a footer and the active style has a
   non-empty divider center glyph
-- **THEN** a divider line is rendered after the header and before the footer
+- **THEN** a divider line is rendered after the last header row and before the
+  footer
 
 #### Span the full layout with spanning cells
 

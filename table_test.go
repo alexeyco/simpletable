@@ -1,6 +1,7 @@
 package simpletable_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/alexeyco/simpletable"
@@ -27,4 +28,59 @@ func TestTable_Carve(t *testing.T) {
 	output := table.String()
 	assert.Contains(t, output, "+-----+-----+----+")
 	assert.Contains(t, output, "| a   | b   | c  |")
+}
+
+func TestTable_HeaderRows(t *testing.T) {
+	table := simpletable.New()
+	table.SetStyle(simpletable.StyleCompactLite)
+	table.Header = &simpletable.Header{
+		Cells: []*simpletable.Cell{{Text: "IGNORED"}},
+		Rows: [][]*simpletable.Cell{
+			{{Span: 2, Text: "GROUP"}, {Text: "STATUS"}},
+			{{Text: "NAME"}, {Text: "AGE"}, {Text: "ACTIVE"}},
+		},
+	}
+	table.Body.Cells = [][]*simpletable.Cell{
+		{{Text: "Ada"}, {Text: "36"}, {Text: "yes"}},
+	}
+
+	lines := strings.Split(table.String(), "\n")
+	groupIndex := strings.Index(lines[0], "GROUP")
+	nameIndex := strings.Index(lines[1], "NAME")
+	dividerIndex := -1
+	bodyIndex := -1
+	dividerCount := 0
+	output := strings.Join(lines, "\n")
+	for i, line := range lines {
+		if strings.Trim(line, "- ") == "" && strings.Contains(line, "-") {
+			dividerIndex = i
+			dividerCount++
+		}
+		if strings.Contains(line, "Ada") {
+			bodyIndex = i
+		}
+	}
+
+	require.Greater(t, groupIndex, -1)
+	require.Greater(t, nameIndex, -1)
+	require.NotContains(t, output, "IGNORED")
+	assert.Less(t, strings.Index(output, "GROUP"), strings.Index(output, "NAME"))
+	assert.Equal(t, 1, dividerCount)
+	require.Greater(t, dividerIndex, 1)
+	require.Greater(t, bodyIndex, dividerIndex)
+}
+
+func TestTable_HeaderCellsFallback(t *testing.T) {
+	table := simpletable.New()
+	table.SetStyle(simpletable.StyleCompactLite)
+	table.Header = &simpletable.Header{
+		Cells: []*simpletable.Cell{{Text: "LEGACY"}},
+	}
+	table.Body.Cells = [][]*simpletable.Cell{
+		{{Text: "body"}},
+	}
+
+	output := table.String()
+
+	assert.Less(t, strings.Index(output, "LEGACY"), strings.Index(output, "body"))
 }
