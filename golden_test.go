@@ -38,6 +38,7 @@ var goldenCases = []goldenCase{
 	{name: "cjk", table: cjkGoldenTable},
 	{name: "spanned", table: spannedGoldenTable},
 	{name: "spanned-header", table: spannedHeaderGoldenTable},
+	{name: "multi-header", table: multiHeaderGoldenTable},
 	{name: "footer-only", table: footerOnlyGoldenTable},
 }
 
@@ -323,6 +324,37 @@ func spannedHeaderGoldenTable() *simpletable.Table {
 // footerOnlyGoldenTable freezes divider sizing without a header: the raw
 // header cell count is zero, so the footer divider must take its span from
 // the effective column count of the body rows.
+// multiHeaderGoldenTable freezes the multiple header rows feature: two
+// Header.Rows rendered in order — a span-2 group row over the column-name
+// row — with Header.Cells ignored, rendered with StyleUnicode.
+func multiHeaderGoldenTable() *simpletable.Table {
+	t := simpletable.New()
+	t.SetStyle(simpletable.StyleUnicode)
+
+	t.Header = &simpletable.Header{
+		Cells: []*simpletable.Cell{
+			{Text: "IGNORED"},
+		},
+		Rows: [][]*simpletable.Cell{
+			{
+				{Align: simpletable.AlignCenter, Span: 2, Text: "GROUP"},
+				{Align: simpletable.AlignCenter, Text: "STATUS"},
+			},
+			{
+				{Text: "NAME"}, {Text: "AGE"}, {Text: "ACTIVE"},
+			},
+		},
+	}
+
+	t.Body.Cells = [][]*simpletable.Cell{
+		{
+			{Text: "Ada"}, {Text: "36"}, {Text: "yes"},
+		},
+	}
+
+	return t
+}
+
 func footerOnlyGoldenTable() *simpletable.Table {
 	t := simpletable.New()
 	t.SetStyle(simpletable.StyleUnicode)
