@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- Multiple header rows: `Header.Rows` renders the configured rows in order and
+  takes precedence over the legacy `Header.Cells` single row (#34, #14).
+
 ## [1.2.4] - 2026-12-13
 
 ### Changed
