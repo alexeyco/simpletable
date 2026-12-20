@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1] - 2026-12-20
+
+### Fixed
+
+- Updated Unicode display-width calculations, including two-column emoji
+  presentation sequences, by upgrading `go-runewidth` to 0.0.33.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

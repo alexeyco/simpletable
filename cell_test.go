@@ -22,6 +22,18 @@ func TestCellRendering(t *testing.T) {
 	assert.Contains(t, output, "short")
 }
 
+func TestEmojiPresentationWidth(t *testing.T) {
+	table := simpletable.New()
+	table.Body.Cells = [][]*simpletable.Cell{
+		{{Text: "❤️"}},
+		{{Text: "xx"}},
+	}
+
+	output := table.String()
+	assert.Contains(t, output, "| ❤️ |")
+	assert.Contains(t, output, "| xx |")
+}
+
 func TestSpannedCellRendering(t *testing.T) {
 	table := simpletable.New()
 	table.Body.Cells = [][]*simpletable.Cell{
