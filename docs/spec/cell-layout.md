@@ -61,6 +61,12 @@ standalone byte, not when it is a UTF-8 continuation byte of another rune.
 - **THEN** each is measured as its terminal display width, not its rune or byte
   count
 
+#### Measure emoji presentation sequences
+
+- **WHEN** a line contains an emoji presentation sequence, such as a heart
+  followed by a variation selector
+- **THEN** the sequence is measured at two columns
+
 #### A continuation byte is not an introducer
 
 - **WHEN** a line contains a rune whose UTF-8 encoding includes the byte `0x9b`,
