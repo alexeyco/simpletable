@@ -3,7 +3,7 @@ module github.com/alexeyco/simpletable
 go 1.23
 
 require (
-	github.com/mattn/go-runewidth v0.0.33
+	github.com/mattn/go-runewidth v0.0.34
 	github.com/stretchr/testify v1.12.1
 )
 
