@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2] - 2026-12-25
+
+### Changed
+
+- Updated `go-runewidth` to 0.0.34. The dependency now loads only the Unicode
+  width table needed for the active locale.
+
 ## [1.3.1] - 2026-12-20
 
 ### Fixed
