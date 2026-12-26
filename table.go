@@ -23,7 +23,8 @@ func (t *Table) SetStyle(style *Style) {
 	t.style = style
 }
 
-// String returns the rendered table as a string.
+// String returns the rendered table as a string. A table with no rows renders
+// as an empty string.
 func (t *Table) String() string {
 	t.refresh()
 
@@ -31,6 +32,9 @@ func (t *Table) String() string {
 
 	t.initCellContent()
 	t.prepareRows()
+	if len(t.rows) == 0 {
+		return ""
+	}
 	t.prepareColumns()
 
 	t.resizeRows()
