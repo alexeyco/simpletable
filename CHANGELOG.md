@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3] - 2026-12-27
+
+### Fixed
+
+- Rendering a table with no rows now returns an empty string instead of
+  panicking.
+
 ## [1.3.2] - 2026-12-25
 
 ### Changed

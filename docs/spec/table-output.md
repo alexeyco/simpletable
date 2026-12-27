@@ -96,6 +96,15 @@ border line after the last row, each only when its rendered line is non-empty.
 - **WHEN** the active style has a non-empty top or bottom border glyph
 - **THEN** the corresponding border line is rendered across every column
 
+### Render a table without rows
+
+A table with no header, body, or footer rows SHALL render as an empty string.
+
+#### Render an empty table
+
+- **WHEN** a newly constructed table has no rows, or its rows are removed
+- **THEN** rendering returns an empty string without a panic
+
 ### Return newline-separated text
 
 The table's `String` method SHALL return the rendered lines joined with a single
