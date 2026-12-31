@@ -118,6 +118,10 @@ func (t *Table) borderLeftRight(s []string, d bool) []string {
 
 // line returns a border or divider line as a string.
 func (t *Table) line(l, c, r, i string) string {
+	if c == "" {
+		return ""
+	}
+
 	n := len(l) + len(r)
 
 	for k, col := range t.columns {

@@ -84,3 +84,22 @@ func TestTable_HeaderCellsFallback(t *testing.T) {
 
 	assert.Less(t, strings.Index(output, "LEGACY"), strings.Index(output, "body"))
 }
+
+func TestTable_EmptyBorderGlyphs(t *testing.T) {
+	style := *simpletable.StyleDefault
+	border := *style.Border
+	style.Border = &border
+
+	table := simpletable.New()
+	table.SetStyle(&style)
+	table.Body.Cells = [][]*simpletable.Cell{
+		{{Text: "A"}, {Text: "B"}},
+	}
+
+	border.Top = ""
+	assert.Equal(t, "| A | B |\n+---+---+", table.String())
+
+	border.Top = "-"
+	border.Bottom = ""
+	assert.Equal(t, "+---+---+\n| A | B |", table.String())
+}
