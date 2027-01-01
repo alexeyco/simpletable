@@ -46,7 +46,7 @@ jobs:
             _example/03-benchmarks-with-others/go.sum
 
       - name: Install golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           install-only: true
 
