@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4] - 2027-01-02
+
+### Fixed
+
+- A custom style with an empty top or bottom border glyph now omits the entire
+  border line, including corners and intersections (#39).
+
 ## [1.3.3] - 2026-12-27
 
 ### Fixed

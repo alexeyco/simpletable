@@ -63,6 +63,13 @@ center glyph SHALL remove section dividers.
 - **THEN** the rendered output starts with the header row and ends with the last
   row, with no border lines
 
+#### Omit one border of a custom style
+
+- **WHEN** a style has an empty top or bottom border glyph but keeps the corners
+  and intersections for that border
+- **THEN** the entire border line is omitted
+- **AND** the opposite border is rendered if its glyph is non-empty
+
 #### Style with no dividers
 
 - **WHEN** a table uses a style whose divider center glyph is empty
